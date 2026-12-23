@@ -10,7 +10,7 @@ and into the index. Titled by *mechanism*, template at the bottom. Pseudocode on
 - **B. Concurrency and timing:** 15 blocked critical path · 16 uninterruptible call · 17 offloaded ≠ fast · 18 wait per item · 19 timeout ≠ cancel · 20 memory-management pauses · 21 third-party cycles · 22 exit from sub-task · 23 racing detect-then-persist · 24 fire-and-forget · 25 repeated trigger · 26 start-up runs twice · 27 entry points before load · 28 maintenance mode
 - **C. Logic and design:** 29 truthiness fallback · 30 placeholder defaults · 31 comment vs condition · 32 two on-ramps · 33 free-form input · 34 redundant repair · 35 block-everything flag · 36 process-everything helper · 37 cache miss ≠ deletion · 38 delete then create · 39 log floods · 40 competing rule systems · 41 private framework hooks · 42 decorator vs assignment · 43 client caches · 44 streams/encoding · 45 hard limits · 46 renderers reorder text · 47 per-item directory scans
 - **D. Testing and verification:** 48 async mocks · 49 estimator measures nothing · 50 gate that can't fire · 51 unstratified sample · 52 undisciplined performance work · 53 recovery ≠ content · 54 unknown build
-- **E. Later additions:** 55 context not threaded · 56 rebuild drops fields · 57 query plan flips · 58 early "idle" signal, silent loop death · 59 read-then-write lock · 60 lazy one-shot objects · 61 live content in a key · 62 optional runtime capability · 63 one view refreshed
+- **E. Later additions:** 55 context not threaded · 56 rebuild drops fields · 57 query plan flips · 58 early "idle" signal, silent loop death · 59 read-then-write lock · 60 lazy one-shot objects · 61 live content in a key · 62 optional runtime capability · 63 one view refreshed · 64 heredoc escapes · 65 auto-attached secret file
 
 ## A. State and data
 
@@ -89,6 +89,8 @@ and into the index. Titled by *mechanism*, template at the bottom. Pseudocode on
 61. **Live content in a key** — Symptom: equal things never match; caches always miss. Cause: comparing a printed form that embeds a countdown or address. Fix: key on stable fields.
 62. **Optional runtime capability vanishes** — Symptom: fails after a runtime/package update with no code change; "create if missing" hides it at start-up. Fix: probe for real at start-up; fail soft; provide a fallback.
 63. **Only one view of the same data refreshed** — Symptom: another open view goes stale. Fix: enumerate every renderer of the data; refresh or invalidate all.
+64. **Shell heredoc mangles escapes** — Symptom: a patch script writes wrong bytes, even with a quoted heredoc (seen in Git Bash on Windows). Fix: write scripts with backslashes or triple quotes to a file; scan for control bytes after byte-level edits.
+65. **Assistant extension attaches the focused file** — Symptom: secrets reach the chat despite ignore and deny rules. Fix: never leave `.env` or another credential file focused while an assistant chat is open.
 
 ## Entry template
 

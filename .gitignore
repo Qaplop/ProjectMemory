@@ -49,9 +49,8 @@ htmlcov/
 Thumbs.db
 desktop.ini
 
-# Assistant tool-local state; only the shared, reviewed permission allowlist is tracked
-.claude/*
-!.claude/settings.json
+# Assistant tool-local state (keep shared playbook files tracked)
+.claude/settings.local.json
 .claudeignore
 
 # Real infrastructure names for tools/checks/repo_rules.py - never commit (AGENTS.md Rule 3)

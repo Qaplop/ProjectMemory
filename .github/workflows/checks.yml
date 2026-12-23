@@ -27,6 +27,7 @@ jobs:
         run: if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
 
       - name: Tests of the checks
+        if: hashFiles('tools/checks/test_repo_rules.py') != ''
         run: python -m unittest discover -s tools/checks
 
       - name: Repo rules

@@ -3,10 +3,12 @@
 > **About this repo** (delete this block in your project)
 > Technology-neutral boilerplate for AI-assisted coding projects: a playbook (`AGENTS.md`), a pitfalls cookbook, rule checks (Python 3) and a README template.
 > **New project:**
-> 1. Copy `AGENTS.md`, `CLAUDE.md`, `README.md`, `backlog.txt`, `changelog.txt`, `.gitignore`, `.gitattributes`, `.github/`, `.githooks/`, `.claude/settings.json`, `docs/` and `tools/` into it.
+> 1. Copy `AGENTS.md`, `CLAUDE.md`, `README.md`, `backlog.txt`, `changelog.txt`, `.gitignore`, `.gitattributes`, `.github/`, `.githooks/`, `docs/`, `tools/checks/repo_rules.py` and `tools/checks/static_baseline.py` into it.
 > 2. Replace every `{PLACEHOLDER}`; delete rules that don't apply; add project rules in the same DO / DON'T / WHY shape.
 > 3. Configure the blocks at the top of `tools/checks/repo_rules.py` and `static_baseline.py`; enable the test job in `.github/workflows/checks.yml`.
 > 4. `git config core.hooksPath .githooks` (Linux/macOS also: `chmod +x .githooks/pre-commit`).
+>
+> **Changing this boilerplate:** keep it lean — no placeholder-only files, no work records; a template copied into every project must earn each file.
 
 {One paragraph: what it does, for whom, main value.}
 
@@ -47,7 +49,7 @@
 {project}/
 ├── {entry point}   # start-up
 ├── {module}/       # responsibility
-├── docs/           # deep dives (index: docs/README.md)
+├── docs/           # deep dives (index: AGENTS.md)
 ├── plans/          # open plans (implemented/ = archive)
 ├── tests/
 ├── tools/checks/   # repo rule checks, static-analysis baseline

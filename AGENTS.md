@@ -1,6 +1,6 @@
 # {PROJECT_NAME} — Project Playbook (AGENTS.md)
 
-Rules for every tool and collaborator. How the system works: [docs index](docs/README.md).
+Rules for every tool and collaborator. How the system works: [Docs index](#docs-index).
 Incident write-ups: [pitfalls cookbook](docs/COPILOT_PITFALLS_COOKBOOK.md).
 `{BRACES}` = fill per project; delete rules that don't apply.
 
@@ -50,7 +50,7 @@ Shape: DO / DON'T / WHY.
 - DON'T: put real hosts, IPs, network or drive paths, vendor/hardware names or credentials in any tracked file or commit message. Add each new real name to the denylist and the CI secret.
 - DO: keep a plan that is mostly about hosting or infrastructure local and gitignored (exception to Rule 16).
 - OK to commit: {identifiers that are public data}.
-- DON'T: leave a secret file focused in an editor with an active assistant ([DEV_ENVIRONMENT.md](docs/DEV_ENVIRONMENT.md)).
+- DON'T: leave a secret file focused in an editor with an active assistant ([cookbook](docs/COPILOT_PITFALLS_COOKBOOK.md) 65).
 - WHY: the repo is or may become public.
 
 ### 4) Mask credentials at the type
@@ -129,10 +129,10 @@ Shape: DO / DON'T / WHY.
 ## Docs, plans and memory
 
 ### 15) Docs are part of the change
-- DO: update affected docs, in-product help, README and privacy policy (e.g. new kind of personal data) in the **same** change; add a doc for significant features and list it in the [docs index](docs/README.md).
+- DO: update affected docs, in-product help, README and privacy policy (e.g. new kind of personal data) in the **same** change; add a doc for significant features and list it in the [Docs index](#docs-index).
 - DON'T: leave references to moved/renamed things.
 - DO: link docs and files with relative Markdown links; code identifiers stay in backticks.
-- DO: docs describe the current system; dated decisions, incidents and superseded designs go to [docs/history/](docs/history/README.md).
+- DO: docs describe the current system; dated decisions, incidents and superseded designs go to `docs/history/`.
 - WHY: a stale doc misleads worse than none.
 
 ### 16) Plans live in the repo
@@ -211,9 +211,14 @@ Shape: DO / DON'T / WHY.
 
 ---
 
-## Before you add …
+## Quick reference (per project)
 
-Before adding a {command, setting, per-entity loop, permission-needing automation, ...}, read its recipe in [RECIPES.md](docs/RECIPES.md).
+- {Common task} → `{helper}`
+- Logging → `{logger}`, right level; no ad-hoc prints.
+- Loop over per-entity config → skip entities that no longer exist; keep their config for a retention period; "presence unknown" ≠ absent.
+- New per-entity store → cover it in the retention purge.
+- Automation acting on someone's behalf → declare needed permissions in one place, check at every enabling entry point; warn, never block.
+- Repeating operator-only failure → throttle the log line (per interval per target); name entity, target, missing capability.
 
 ---
 
@@ -233,5 +238,18 @@ Numbers are the [cookbook](docs/COPILOT_PITFALLS_COOKBOOK.md)'s (its index lists
 - **37, 38** Cleanup on an inconclusive signal; delete-then-unconditionally-create.
 - **48** Blanket async mocks make sync methods async → fix the shared fixture.
 - **55, 56** Context not threaded through calls; fields lost when rebuilding state.
+
+---
+
+## Docs index
+
+One line per doc; create each when needed.
+
+- [COPILOT_PITFALLS_COOKBOOK.md](docs/COPILOT_PITFALLS_COOKBOOK.md): recurring mistakes
+- `docs/ARCHITECTURE.md`: modules, data flows, decisions
+- `docs/INTEGRATIONS.md`: external systems, limits, failure modes
+- `docs/TESTING.md`: tiers, fixtures, coverage, CI
+- `docs/PERFORMANCE.md`: measurements, what worked / didn't
+- Local-only (gitignored, real infrastructure details): {names or none}
 
 When in doubt: search the code, then the docs, then ask.
