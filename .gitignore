@@ -1,6 +1,6 @@
 # Example .gitignore — technology-neutral base. Add language/tool-specific entries per project.
 
-# Secrets & local config (playbook Rule 12) — commit only *.example files with placeholders
+# Secrets & local config (AGENTS.md Rule 3) — commit only *.example files with placeholders
 .env
 .env.*
 !.env.example
@@ -49,6 +49,10 @@ htmlcov/
 Thumbs.db
 desktop.ini
 
-# Assistant tool-local state (keep shared playbook files tracked)
-.claude/settings.local.json
+# Assistant tool-local state; only the shared, reviewed permission allowlist is tracked
+.claude/*
+!.claude/settings.json
 .claudeignore
+
+# Real infrastructure names for tools/checks/repo_rules.py - never commit (AGENTS.md Rule 3)
+/tools/checks/infra_denylist.local.txt

@@ -1,14 +1,23 @@
 # Pitfalls Cookbook
 
-Recurring mistakes: symptom → cause → fix. Referenced by the playbook. Plain-text doc refs only.
-Add entries numbered, titled by *mechanism*, template at the bottom. Pseudocode only.
+Recurring mistakes: symptom → cause → fix. Referenced by [AGENTS.md](../AGENTS.md).
+Numbers are stable IDs: never renumber; a new entry takes the next free number, goes under section E
+and into the index. Titled by *mechanism*, template at the bottom. Pseudocode only.
+
+## Index
+
+- **A. State and data:** 1 positional access · 2 wildcard copy · 3 step before prerequisite · 4 lock/transaction left open · 5 new field empty · 6 overloaded field · 7 two facts in one · 8 stale ownership marker · 9 sentinels · 10 snapshot as live · 11 reference outlives target · 12 premature delete · 13 partial coverage check · 14 expiring tokens
+- **B. Concurrency and timing:** 15 blocked critical path · 16 uninterruptible call · 17 offloaded ≠ fast · 18 wait per item · 19 timeout ≠ cancel · 20 memory-management pauses · 21 third-party cycles · 22 exit from sub-task · 23 racing detect-then-persist · 24 fire-and-forget · 25 repeated trigger · 26 start-up runs twice · 27 entry points before load · 28 maintenance mode
+- **C. Logic and design:** 29 truthiness fallback · 30 placeholder defaults · 31 comment vs condition · 32 two on-ramps · 33 free-form input · 34 redundant repair · 35 block-everything flag · 36 process-everything helper · 37 cache miss ≠ deletion · 38 delete then create · 39 log floods · 40 competing rule systems · 41 private framework hooks · 42 decorator vs assignment · 43 client caches · 44 streams/encoding · 45 hard limits · 46 renderers reorder text · 47 per-item directory scans
+- **D. Testing and verification:** 48 async mocks · 49 estimator measures nothing · 50 gate that can't fire · 51 unstratified sample · 52 undisciplined performance work · 53 recovery ≠ content · 54 unknown build
+- **E. Later additions:** 55 context not threaded · 56 rebuild drops fields · 57 query plan flips · 58 early "idle" signal, silent loop death · 59 read-then-write lock · 60 lazy one-shot objects · 61 live content in a key · 62 optional runtime capability · 63 one view refreshed
 
 ## A. State and data
 
 1. **Positional access to evolving structures** — Symptom: value holds another field's content, silently. Cause: index-based access; structure later changes. Fix: access by name; structural test that positional access is absent (a behavioural test can't fail before the breaking edit).
 2. **Wildcard copy/merge between "matching" structures** — Symptom: values land in wrong fields, no error. Cause: matched by position; layouts differ after different histories. Fix: name every field on both sides (reads and writes); parity check; verify real layout, not source text.
 3. **Step placed before its prerequisite** — Symptom: fails only on existing installs. Cause: "create if missing" is a no-op there. Fix: dependent step right after its provider; test from the previous release's state.
-4. **Lock/transaction/handle left open after a no-op** — Symptom: others intermittently "busy"; periodic job breaks when it had nothing to do. Cause: release conditional on "something changed". Fix: release unconditionally, incl. error paths.
+4. **Lock/transaction/handle left open after a no-op** — Symptom: others intermittently "busy"; periodic job breaks when it had nothing to do. Cause: release conditional on "something changed". Fix: release unconditionally, incl. error paths. A write matching zero rows can still open a transaction: always commit or roll back.
 5. **New field empty until next refresh** — Fix: backfill on introduction or register it with the force-refresh mechanism; skip fields whose default is already right.
 6. **Overloaded field (several kinds of value)** — Symptom: bogus placeholders; junk kept alive. Fix: check for a real constraint before integrity helpers; filter every "is referenced" check by the discriminator; one registry of referencing places, tested.
 7. **Two facts in one field** — Symptom: writing A destroys B. Fix: split into independent fields with separate write paths. Tell: comment "no separate X needed, Y means both".
@@ -67,10 +76,22 @@ Add entries numbered, titled by *mechanism*, template at the bottom. Pseudocode 
 51. **Sample proves nothing per path** — Fix: stratify by code path; report per stratum.
 52. **Undisciplined performance work** — Fix: matched load; utilisation, not just latency; hotspot = suspect until before/after confirms; record what did nothing; log-gap analyser (gaps at *varying* places = global pause; *fixed* place = one call). Windows: force UTF-8 when piping logs.
 53. **Recovery proves structure, not content** — Fix: verify content separately (counts vs known-good copy, spot checks).
-54. **Logs from an unknown build** — Fix: playbook Rule 14; if build equal but fingerprint differs, say so.
+54. **Logs from an unknown build** — Fix: [AGENTS.md](../AGENTS.md) Rule 13; if build equal but fingerprint differs, say so.
+
+## E. Later additions
+
+55. **Context not threaded through calls** — Symptom: wrong identity, scope, flags or config deep in a call chain. Cause: an intermediate call drops the parameter, the default applies. Fix: pass it explicitly; no silent default for required context.
+56. **Rebuilding structured state drops unknown fields** — Cause: a new object built from the fields this writer knows. Fix: update in place or copy, then change.
+57. **Query plan flips as input grows** — Symptom: one query 100× slower overnight, fast on an older copy. Cause: a growing IN list crosses the planner's (possibly wrong) row estimate and picks another index; invisible to profilers. Fix: keep the index out of that lookup; test the plan at production sizes and statistics.
+58. **"Idle" signalled before the loop is idle; supervisor dies silently** — Symptom: background job closes a resource the loop's tail still uses; no more cycles, process looks healthy. Fix: signal where the loop actually sleeps; catch everything around every step of a supervisor iteration.
+59. **Read-then-write transaction on a shared database** — Symptom: immediate "locked" error despite a busy timeout. Cause: the read snapshot went stale, so waiting can't help. Fix: take the write lock at begin.
+60. **Lazy one-shot library objects** — Symptom: "already executing" errors or empty second read. Cause: two threads, or two passes, over a lazy property. Fix: materialise once before sharing.
+61. **Live content in a key** — Symptom: equal things never match; caches always miss. Cause: comparing a printed form that embeds a countdown or address. Fix: key on stable fields.
+62. **Optional runtime capability vanishes** — Symptom: fails after a runtime/package update with no code change; "create if missing" hides it at start-up. Fix: probe for real at start-up; fail soft; provide a fallback.
+63. **Only one view of the same data refreshed** — Symptom: another open view goes stale. Fix: enumerate every renderer of the data; refresh or invalidate all.
 
 ## Entry template
 
 ```
-N. **<Mechanism>** — Symptom: … Cause: … Fix: … (guard/test). Evidence: date, how confirmed. See: docs/FILE.md § Section
+N. **<Mechanism>** — Symptom: … Cause: … Fix: … (guard/test). Evidence: date, how confirmed. See: [FILE.md](FILE.md) § Section
 ```

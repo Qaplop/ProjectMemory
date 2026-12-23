@@ -1,8 +1,12 @@
 # {PROJECT_NAME}
 
 > **About this repo** (delete this block in your project)
-> Technology-neutral boilerplate of rules, workflows and pitfalls for AI-assisted coding projects: a playbook, a pitfalls cookbook and a README template.
-> **New project:** copy `CLAUDE.md`, `README.md`, `.github/` and `docs/` into it → replace every `{PLACEHOLDER}` → delete rules that don't apply → add project rules in the same DO / DON'T / WHY shape.
+> Technology-neutral boilerplate for AI-assisted coding projects: a playbook (`AGENTS.md`), a pitfalls cookbook, rule checks (Python 3) and a README template.
+> **New project:**
+> 1. Copy `AGENTS.md`, `CLAUDE.md`, `README.md`, `backlog.txt`, `changelog.txt`, `.gitignore`, `.gitattributes`, `.github/`, `.githooks/`, `.claude/settings.json`, `docs/` and `tools/` into it.
+> 2. Replace every `{PLACEHOLDER}`; delete rules that don't apply; add project rules in the same DO / DON'T / WHY shape.
+> 3. Configure the blocks at the top of `tools/checks/repo_rules.py` and `static_baseline.py`; enable the test job in `.github/workflows/checks.yml`.
+> 4. `git config core.hooksPath .githooks` (Linux/macOS also: `chmod +x .githooks/pre-commit`).
 
 {One paragraph: what it does, for whom, main value.}
 
@@ -14,7 +18,7 @@
 
 ## Features
 
-- **{Area}**: {capability} — `docs/{DOC}.md`
+- **{Area}**: {capability} — `docs/{DOC}.md` (link it)
 
 ## Quick start
 
@@ -43,9 +47,12 @@
 {project}/
 ├── {entry point}   # start-up
 ├── {module}/       # responsibility
-├── docs/           # deep dives
+├── docs/           # deep dives (index: docs/README.md)
 ├── plans/          # open plans (implemented/ = archive)
 ├── tests/
+├── tools/checks/   # repo rule checks, static-analysis baseline
+├── .githooks/      # pre-commit
+├── AGENTS.md       # playbook
 ├── .gitignore
 ├── changelog.txt
 └── backlog.txt
@@ -57,11 +64,12 @@ State and data: {owners, flow, retention}.
 
 ## Testing
 
-`{TEST_COMMAND}` only. Default scope: {…}; slow/live tiers: {how}. See `docs/TESTING.md`.
+`{TEST_COMMAND}` only. Default scope: {…}; slow/live tiers: {how}.
+Repo checks: `python tools/checks/repo_rules.py`, `python tools/checks/static_baseline.py`.
 
 ## Contributing
 
-Branch → follow `.github/copilot-instructions.md` → tests → docs + changelog → review.
+Branch → follow [AGENTS.md](AGENTS.md) → tests and checks → docs + changelog → review.
 
 ## Troubleshooting
 

@@ -1,4 +1,4 @@
-BACKLOG — open ideas, known issues, deferred fixes. Remove an item when done. See .github/copilot-instructions.md § Backlog.
+BACKLOG — open ideas, known issues, deferred fixes. Remove an item when done. See AGENTS.md § Backlog.
 =====================================================================================================
 
 - [idea] {short description} — {why it matters}

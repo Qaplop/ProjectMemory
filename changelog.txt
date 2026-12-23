@@ -1,4 +1,4 @@
-CHANGELOG — newest entry first. Format: YYYY-MM-DD (N). See .github/copilot-instructions.md § Changelog.
+CHANGELOG — newest entry first. Format: YYYY-MM-DD (N). See AGENTS.md § Changelog.
 =====================================================================================================
 
 2026-01-01 (1)
